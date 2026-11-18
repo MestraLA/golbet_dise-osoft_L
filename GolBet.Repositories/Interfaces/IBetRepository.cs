@@ -7,7 +7,8 @@ public interface IBetRepository : IGenericRepository<Bet>
 
 {
 
-    /// <summary>Does this user already have this exact pick on this match?</summary> 
+    /// <summary>Does this user already have this exact pick on this match?</summary>
+    Task<List<Bet>> GetPendingByMatchAsync(int matchId);
 
     Task<bool> ExistsAsync(int matchId, string userId, BetPick pick);
 
